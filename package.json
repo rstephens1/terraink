@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test",
+    "sync:data": "node scripts/sync-food-map-data.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },

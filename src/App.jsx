@@ -10,26 +10,31 @@ import {
   DEFAULT_FORM,
   LAYOUT_MATCH_TOLERANCE_CM,
   LEGAL_NOTICE_URL,
-  MAX_DISTANCE_METERS,
   MAX_POSTER_CM,
-  MIN_DISTANCE_METERS,
   MIN_POSTER_CM,
   PRIVACY_URL,
   REPO_API_URL,
   REPO_URL,
   FONT_OPTIONS,
 } from "./constants/appConfig";
-import { useLocationAutocomplete } from "./hooks/useLocationAutocomplete";
 import { useRepoStars } from "./hooks/useRepoStars";
-import { computePosterAndFetchBounds } from "./lib/geo";
 import {
   formatLayoutCm,
   getLayoutOption,
   layoutGroups,
 } from "./lib/layouts";
-import { fetchMapData, geocodeLocation } from "./lib/osm";
+import { fetchMapData } from "./lib/osm";
 import { renderPoster } from "./lib/posterRenderer";
 import { getTheme, themeOptions } from "./lib/themes";
+import {
+  computeBoundsFromPlaces,
+  computeCenterFromPlaces,
+  expandBounds,
+  filterRowsByDate,
+  getAvailableDates,
+  groupRowsByPlace,
+  loadFoodRows,
+} from "./lib/foodData";
 import {
   createPdfBlobFromCanvas,
   createPosterFilename,
@@ -40,8 +45,16 @@ import {
   normalizePosterSizeValue,
   resolveLayoutIdForSize,
 } from "./utils/layoutSelection";
-import { parseLocationParts } from "./utils/location";
 import { clamp, parseNumericInput } from "./utils/number";
+
+const BASE_CITY_FALLBACK = "50/50 Club";
+
+const EMPTY_MAP_DATA = {
+  roads: [],
+  waterPolygons: [],
+  parkPolygons: [],
+  buildingPolygons: [],
+};
 
 export default function App() {
   const [form, setForm] = useState(DEFAULT_FORM);
@@ -51,8 +64,9 @@ export default function App() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationProgress, setGenerationProgress] = useState(0);
   const [result, setResult] = useState(null);
-  const [isLocationFocused, setIsLocationFocused] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [allRows, setAllRows] = useState([]);
+  const [availableDates, setAvailableDates] = useState([]);
+  const [isLoadingDates, setIsLoadingDates] = useState(true);
 
   const canvasRef = useRef(null);
   const renderCacheRef = useRef(null);
@@ -65,12 +79,6 @@ export default function App() {
     return { ...selectedTheme, ...customColors };
   }, [selectedTheme, customColors]);
 
-  const {
-    locationSuggestions,
-    isLocationSearching,
-    clearLocationSuggestions,
-  } = useLocationAutocomplete(form.location, isLocationFocused);
-
   const { repoStars, repoStarsLoading } = useRepoStars(REPO_API_URL);
 
   const contactEmail = String(CONTACT_EMAIL ?? "").trim();
@@ -78,42 +86,49 @@ export default function App() {
   const privacyUrl = String(PRIVACY_URL ?? "").trim();
   const hasFooterLinks = Boolean(contactEmail || legalNoticeUrl || privacyUrl);
 
+  useEffect(() => {
+    let cancelled = false;
+
+    async function initRows() {
+      setIsLoadingDates(true);
+      try {
+        const rows = await loadFoodRows();
+        if (cancelled) {
+          return;
+        }
+
+        const dates = getAvailableDates(rows);
+        setAllRows(rows);
+        setAvailableDates(dates);
+
+        if (dates.length > 0) {
+          setForm((prev) => ({
+            ...prev,
+            selectedDate: prev.selectedDate || dates[dates.length - 1],
+          }));
+        }
+      } catch (loadError) {
+        if (!cancelled) {
+          setError(
+            loadError instanceof Error ? loadError.message : "Unable to load data.",
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoadingDates(false);
+        }
+      }
+    }
+
+    initRows();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   function handleChange(event) {
     const { name, value, type, checked } = event.target;
-    if (name === "location") {
-      setSelectedLocation(null);
-      setForm((prev) => ({
-        ...prev,
-        location: value,
-      }));
-      return;
-    }
-
-    if (name === "latitude" || name === "longitude") {
-      setSelectedLocation(null);
-      setForm((prev) => ({
-        ...prev,
-        [name]: value,
-        location: "",
-      }));
-      return;
-    }
-
-    if (name === "width" || name === "height") {
-      setForm((prev) => ({
-        ...prev,
-        [name]: value,
-      }));
-      return;
-    }
-
-    if (name === "distance") {
-      setForm((prev) => ({
-        ...prev,
-        distance: value,
-      }));
-      return;
-    }
 
     if (name === "showPosterText" && type === "checkbox") {
       setForm((prev) => ({
@@ -138,17 +153,6 @@ export default function App() {
 
     const parsed = Number(trimmed);
     if (!Number.isFinite(parsed)) {
-      return;
-    }
-
-    if (name === "distance") {
-      const nextValue = String(
-        Math.round(clamp(parsed, MIN_DISTANCE_METERS, MAX_DISTANCE_METERS)),
-      );
-      setForm((prev) => ({
-        ...prev,
-        distance: nextValue,
-      }));
       return;
     }
 
@@ -183,15 +187,6 @@ export default function App() {
     }
   }
 
-  function handleClearLocation() {
-    setSelectedLocation(null);
-    clearLocationSuggestions();
-    setForm((prev) => ({
-      ...prev,
-      location: "",
-    }));
-  }
-
   function handleThemeChange(themeId) {
     setCustomColors({});
     setForm((prev) => ({
@@ -219,18 +214,6 @@ export default function App() {
       layout: layoutOption.id,
       width: formatLayoutCm(layoutOption.widthCm),
       height: formatLayoutCm(layoutOption.heightCm),
-    }));
-  }
-
-  function handleLocationSelect(suggestion) {
-    setSelectedLocation(suggestion);
-    clearLocationSuggestions();
-    setIsLocationFocused(false);
-    setForm((prev) => ({
-      ...prev,
-      location: suggestion.label,
-      latitude: suggestion.lat.toFixed(6),
-      longitude: suggestion.lon.toFixed(6),
     }));
   }
 
@@ -263,6 +246,7 @@ export default function App() {
       displayCountry: typography.displayCountry,
       fontFamily: typography.fontFamily,
       showPosterText: typography.showPosterText,
+      visitPoints: renderCache.visitPoints,
     });
   }
 
@@ -347,21 +331,13 @@ export default function App() {
       setStatus("Validating input...");
       setGenerationProgress(8);
 
-      const locationText = form.location.trim();
-      const latText = form.latitude.trim();
-      const lonText = form.longitude.trim();
-      const hasManualCoordinates = Boolean(latText && lonText);
-
-      if (!locationText && (latText || lonText) && !hasManualCoordinates) {
-        throw new Error(
-          "When location is empty, both latitude and longitude are required.",
-        );
+      if (allRows.length === 0) {
+        throw new Error("Food map data is not loaded yet.");
       }
 
-      if (!locationText && !hasManualCoordinates) {
-        throw new Error(
-          "Location is required unless both latitude and longitude are provided.",
-        );
+      const selectedDate = form.selectedDate.trim();
+      if (!selectedDate) {
+        throw new Error("Select a date first.");
       }
 
       const widthCm = clamp(
@@ -376,103 +352,43 @@ export default function App() {
       );
       const widthInches = widthCm / CM_PER_INCH;
       const heightInches = heightCm / CM_PER_INCH;
-      const distanceMeters = clamp(
-        parseNumericInput("Distance", form.distance),
-        MIN_DISTANCE_METERS,
-        MAX_DISTANCE_METERS,
+
+      const filteredRows = await runProgressTask(12, 24, "Filtering date window...", () =>
+        Promise.resolve(filterRowsByDate(allRows, selectedDate)),
       );
 
-      const previousLocation =
-        renderCacheRef.current?.baseLocation?.trim().toLowerCase() ?? "";
-      const locationChanged = locationText.toLowerCase() !== previousLocation;
-      const selectedMatchesInput =
-        !!selectedLocation &&
-        selectedLocation.label.trim().toLowerCase() ===
-          locationText.toLowerCase();
-      const fallbackParts = parseLocationParts(locationText);
-      const canUseManualCoordinates =
-        hasManualCoordinates && (!locationText || !locationChanged);
-
-      let resolvedLocation = null;
-      let shouldAutofillFromLocation = false;
-
-      if (selectedMatchesInput) {
-        resolvedLocation = selectedLocation;
-        shouldAutofillFromLocation = true;
-      } else if (canUseManualCoordinates) {
-        resolvedLocation = {
-          label: locationText,
-          city: fallbackParts.city,
-          country: fallbackParts.country,
-          lat: parseNumericInput("Latitude", latText),
-          lon: parseNumericInput("Longitude", lonText),
-        };
-      } else {
-        resolvedLocation = await runProgressTask(12, 30, "Geocoding location...", () =>
-          geocodeLocation(locationText),
-        );
-        setSelectedLocation(resolvedLocation);
-        shouldAutofillFromLocation = true;
+      if (filteredRows.length === 0) {
+        throw new Error("No locations exist for the selected date.");
       }
-      setGenerationProgress((prev) => Math.max(prev, 30));
 
-      const resolvedCity =
-        resolvedLocation.city || fallbackParts.city || locationText;
-      const resolvedCountry = resolvedLocation.country || fallbackParts.country;
+      const groupedPlaces = groupRowsByPlace(filteredRows);
+      if (groupedPlaces.length === 0) {
+        throw new Error("No unique places exist for the selected date.");
+      }
 
-      let displayCity = form.displayCity.trim() || resolvedCity;
-      let displayCountry = form.displayCountry.trim() || resolvedCountry;
-      if (shouldAutofillFromLocation) {
-        displayCity = resolvedCity;
-        displayCountry = resolvedCountry;
+      const posterBounds = computeBoundsFromPlaces(groupedPlaces, 0.12);
+      const fetchBounds = expandBounds(posterBounds, 1.35);
+      const center = computeCenterFromPlaces(groupedPlaces);
+
+      let mapData = EMPTY_MAP_DATA;
+      try {
+        mapData = await runProgressTask(
+          30,
+          72,
+          "Loading OpenStreetMap features...",
+          () =>
+            fetchMapData(fetchBounds, {
+              buildingBounds: posterBounds,
+            }),
+        );
+      } catch (fetchError) {
+        const message = fetchError instanceof Error ? fetchError.message : "Failed to load map";
+        setStatus(`Basemap unavailable (${message}). Rendering points only...`);
+        setGenerationProgress((prev) => Math.max(prev, 72));
       }
 
       const fontFamily = form.fontFamily.trim();
       const showPosterText = form.showPosterText !== false;
-      const center = {
-        lat: resolvedLocation.lat,
-        lon: resolvedLocation.lon,
-        displayName: resolvedLocation.label || locationText,
-      };
-
-      setForm((prev) => ({
-        ...prev,
-        location: resolvedLocation.label || locationText,
-        latitude: resolvedLocation.lat.toFixed(6),
-        longitude: resolvedLocation.lon.toFixed(6),
-        displayCity: shouldAutofillFromLocation ? resolvedCity : prev.displayCity,
-        displayCountry: shouldAutofillFromLocation
-          ? resolvedCountry
-          : prev.displayCountry,
-      }));
-
-      const aspectRatio = widthInches / heightInches;
-      const { posterBounds, fetchBounds } = computePosterAndFetchBounds(
-        center,
-        distanceMeters,
-        aspectRatio,
-      );
-
-      const mapData = await runProgressTask(
-        35,
-        72,
-        "Loading OpenStreetMap features...",
-        () =>
-          fetchMapData(fetchBounds, {
-            buildingBounds: posterBounds,
-          }),
-      );
-
-      if (
-        mapData.roads.length === 0 &&
-        mapData.waterPolygons.length === 0 &&
-        mapData.parkPolygons.length === 0 &&
-        mapData.buildingPolygons.length === 0
-      ) {
-        throw new Error(
-          "No map features were returned for this area. Try a different city or increase distance.",
-        );
-      }
 
       if (showPosterText && fontFamily) {
         await runProgressTask(74, 84, "Loading typography...", () =>
@@ -482,22 +398,31 @@ export default function App() {
         setGenerationProgress((prev) => Math.max(prev, 84));
       }
 
+      const visitPoints = groupedPlaces.map((place) => ({
+        lat: place.lat,
+        lon: place.lon,
+        visits: place.visits,
+      }));
+
+      const baseCity = BASE_CITY_FALLBACK;
+      const baseCountry = `As of ${selectedDate}`;
+
       renderCacheRef.current = {
         mapData,
         bounds: posterBounds,
         center,
         widthInches,
         heightInches,
-        baseCity: resolvedCity,
-        baseCountry: resolvedCountry,
-        baseLocation: resolvedLocation.label || locationText,
+        baseCity,
+        baseCountry,
+        visitPoints,
       };
 
       setStatus("Rendering poster...");
       setGenerationProgress((prev) => Math.max(prev, 90));
       const size = renderWithCachedMap(effectiveTheme, {
-        displayCity,
-        displayCountry,
+        displayCity: form.displayCity.trim() || baseCity,
+        displayCountry: form.displayCountry.trim() || baseCountry,
         fontFamily,
         showPosterText,
       });
@@ -515,12 +440,15 @@ export default function App() {
         buildings: mapData.buildingPolygons.length,
         widthCm,
         heightCm,
-        distanceMeters,
+        selectedDate,
+        uniquePlaces: groupedPlaces.length,
+        totalVisits: filteredRows.length,
       });
       setGenerationProgress(100);
       setStatus("Poster ready.");
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Unexpected error";
+    } catch (generateError) {
+      const message =
+        generateError instanceof Error ? generateError.message : "Unexpected error";
       setError(message);
       setGenerationProgress(0);
       setStatus("");
@@ -531,7 +459,7 @@ export default function App() {
 
   function handleDownloadPng() {
     const canvas = canvasRef.current;
-    if (!canvas) {
+    if (!canvas || !result) {
       return;
     }
 
@@ -540,7 +468,7 @@ export default function App() {
         return;
       }
       const filename = createPosterFilename(
-        form.displayCity || form.location,
+        `${form.displayCity || BASE_CITY_FALLBACK}-${result.selectedDate}`,
         form.theme,
         "png",
       );
@@ -550,7 +478,7 @@ export default function App() {
 
   function handleDownloadPdf() {
     const canvas = canvasRef.current;
-    if (!canvas) {
+    if (!canvas || !result) {
       return;
     }
 
@@ -559,15 +487,12 @@ export default function App() {
       heightCm: Number(form.height),
     });
     const filename = createPosterFilename(
-      form.displayCity || form.location,
+      `${form.displayCity || BASE_CITY_FALLBACK}-${result.selectedDate}`,
       form.theme,
       "pdf",
     );
     triggerDownloadBlob(pdfBlob, filename);
   }
-
-  const showLocationSuggestions =
-    isLocationFocused && (isLocationSearching || locationSuggestions.length > 0);
 
   return (
     <div className="app-shell">
@@ -594,15 +519,8 @@ export default function App() {
           hasResult={Boolean(result)}
           status={status}
           error={error}
-          showLocationSuggestions={showLocationSuggestions}
-          locationSuggestions={locationSuggestions}
-          isLocationSearching={isLocationSearching}
-          onLocationSelect={handleLocationSelect}
-          onClearLocation={handleClearLocation}
-          onLocationFocus={() => setIsLocationFocused(true)}
-          onLocationBlur={() => {
-            window.setTimeout(() => setIsLocationFocused(false), 120);
-          }}
+          availableDates={availableDates}
+          isLoadingDates={isLoadingDates}
           customColors={customColors}
           onColorChange={handleColorChange}
           onResetColors={handleResetColors}

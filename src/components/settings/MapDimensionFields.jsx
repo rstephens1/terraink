@@ -1,5 +1,3 @@
-import { MAX_DISTANCE_METERS, MIN_DISTANCE_METERS } from "../../constants/appConfig";
-
 export default function MapDimensionFields({
   form,
   minPosterCm,
@@ -39,19 +37,6 @@ export default function MapDimensionFields({
           />
         </label>
       </div>
-      <label>
-        Distance (m)
-        <input
-          className="form-control-tall"
-          name="distance"
-          type="number"
-          min={MIN_DISTANCE_METERS}
-          max={MAX_DISTANCE_METERS}
-          value={form.distance}
-          onChange={onChange}
-          onBlur={onNumericFieldBlur}
-        />
-      </label>
     </div>
   );
 }

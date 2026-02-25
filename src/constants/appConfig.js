@@ -7,8 +7,6 @@ export const DEFAULT_POSTER_HEIGHT_CM = 30;
 export const MIN_POSTER_CM = 4;
 export const MAX_POSTER_CM = 45;
 export const LAYOUT_MATCH_TOLERANCE_CM = 0.01;
-export const MIN_DISTANCE_METERS = 1000;
-export const MAX_DISTANCE_METERS = 25000;
 
 const defaultLayoutOption = getLayoutOption(defaultLayoutId);
 const defaultLayoutWidthCm = Number(defaultLayoutOption?.widthCm ?? DEFAULT_POSTER_WIDTH_CM);
@@ -21,15 +19,12 @@ export const LEGAL_NOTICE_URL = import.meta.env.VITE_LEGAL_NOTICE_URL;
 export const PRIVACY_URL = import.meta.env.VITE_PRIVACY_URL;
 
 export const DEFAULT_FORM = {
-  location: "Hanover, Germany",
-  latitude: "",
-  longitude: "",
-  distance: "4000",
+  selectedDate: "",
   width: String(defaultLayoutWidthCm),
   height: String(defaultLayoutHeightCm),
   theme: defaultThemeName,
   layout: defaultLayoutId,
-  displayCity: "",
+  displayCity: "50/50 Club",
   displayCountry: "",
   fontFamily: "",
   showPosterText: true,

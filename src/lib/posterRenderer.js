@@ -3,6 +3,7 @@ export {
   resolveCanvasSize,
   applyFades,
   drawBuildingLayer,
+  drawPointLayer,
   drawPolygonLayer,
   drawRoadLayer,
   createProjector,

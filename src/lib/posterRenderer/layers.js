@@ -132,3 +132,39 @@ export function applyFades(ctx, width, height, color) {
   ctx.fillStyle = bottomGradient;
   ctx.fillRect(0, height * 0.75, width, height * 0.25);
 }
+
+export function drawPointLayer(ctx, points, projector, theme) {
+  if (!Array.isArray(points) || points.length === 0) {
+    return;
+  }
+
+  const markerFill = theme.marker_fill || theme.text || "#111111";
+  const markerStroke = theme.marker_stroke || blendHex(markerFill, "#000000", 0.35);
+  const markerHalo = theme.marker_halo || withAlpha(theme.bg || "#ffffff", 0.55);
+
+  for (const point of points) {
+    const lat = Number(point?.lat);
+    const lon = Number(point?.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+      continue;
+    }
+
+    const projected = projector({ lat, lon });
+    const visits = Math.max(1, Number(point?.visits) || 1);
+    const radius = Math.max(3.2, Math.min(8.5, 3 + Math.log2(visits + 1) * 1.8));
+    const haloRadius = radius + 2.6;
+
+    ctx.beginPath();
+    ctx.fillStyle = markerHalo;
+    ctx.arc(projected.x, projected.y, haloRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.fillStyle = markerFill;
+    ctx.strokeStyle = markerStroke;
+    ctx.lineWidth = 1.3;
+    ctx.arc(projected.x, projected.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+}

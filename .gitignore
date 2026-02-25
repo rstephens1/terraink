@@ -1,6 +1,8 @@
 # Dependencies
 node_modules/
 package-lock.json
+.wrangler-home/
+.wrangler/
 
 # Build output
 dist/

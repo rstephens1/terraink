@@ -4,6 +4,10 @@ export default function RenderStatsSection({ result }) {
       <h3>Render Stats</h3>
       {result ? (
         <>
+          <p>Date (as-of): {result.selectedDate}</p>
+          <p>
+            Visits: {result.totalVisits} rows across {result.uniquePlaces} unique places
+          </p>
           <p>
             Center: {result.center.lat.toFixed(5)}, {result.center.lon.toFixed(5)}
           </p>

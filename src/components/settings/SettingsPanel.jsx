@@ -1,5 +1,5 @@
 import { useState } from "react";
-import LocationSection from "./LocationSection";
+import DateSection from "./DateSection";
 import MapSettingsSection from "./MapSettingsSection";
 import TypographySection from "./TypographySection";
 
@@ -23,13 +23,8 @@ export default function SettingsPanel({
   hasResult,
   status,
   error,
-  showLocationSuggestions,
-  locationSuggestions,
-  isLocationSearching,
-  onLocationSelect,
-  onClearLocation,
-  onLocationFocus,
-  onLocationBlur,
+  availableDates,
+  isLoadingDates,
   customColors,
   onColorChange,
   onResetColors,
@@ -39,16 +34,11 @@ export default function SettingsPanel({
   return (
     <form className="settings-panel" onSubmit={onSubmit}>
       {!isColorEditorActive ? (
-        <LocationSection
+        <DateSection
           form={form}
           onChange={onChange}
-          onLocationFocus={onLocationFocus}
-          onLocationBlur={onLocationBlur}
-          showLocationSuggestions={showLocationSuggestions}
-          locationSuggestions={locationSuggestions}
-          isLocationSearching={isLocationSearching}
-          onLocationSelect={onLocationSelect}
-          onClearLocation={onClearLocation}
+          availableDates={availableDates}
+          isLoadingDates={isLoadingDates}
         />
       ) : null}
 
@@ -120,4 +110,3 @@ export default function SettingsPanel({
     </form>
   );
 }
-

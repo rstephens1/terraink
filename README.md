@@ -12,7 +12,13 @@
 
 TerraInk: The Cartographic Poster Engine
 
-App link: [https://terraink.app](https://terraink.app)
+## Fork Variant: 50/50 Date-Based Poster
+
+This fork adds a date-driven mode for the 50/50 Club dataset:
+
+- Input: date (`as-of` behavior)
+- Source data: `food-map-data.json`
+- Output: static poster render with all locations visited up to the selected date
 
 > Note: TerraInk is still in development. I appreciate every feedback. This is a for-fun, open-source project, and community contributions are very welcome.
 
@@ -38,8 +44,9 @@ All showcase images are stored in `public/assets/screenshots/`.
 ## Run
 
 ```bash
-bun install
-bun run dev
+npm install
+npm run sync:data
+npm run dev
 ```
 
 ## Environment
@@ -55,7 +62,7 @@ Configure these values in `.env` (see `.env.example`):
 ## Build
 
 ```bash
-bun run build
+npm run build
 ```
 
 ## Deploy with Docker

@@ -1,0 +1,420 @@
+{
+  "meta": {
+    "source": "location_filtered_food_dates_place_id.json",
+    "location_history_source": "/Users/robertstephens/Downloads/location-history.json",
+    "included_rows": 49,
+    "missing_place_ids": [],
+    "excluded_outside_sonoma_count": 3,
+    "explicit_include_count": 2,
+    "explicit_includes": [
+      {
+        "date": "2024-12-31",
+        "place_id": "ChIJWTGPjmaAhYARxz6l1hOj92w"
+      },
+      {
+        "date": "2024-12-31",
+        "place_id": "ChIJqVjXkGGAhYAR5X80yCKz9Wo"
+      }
+    ],
+    "bbox": {
+      "min_lat": 38,
+      "max_lat": 38.9,
+      "min_lon": -123.25,
+      "max_lon": -122.1
+    }
+  },
+  "rows": [
+    {
+      "date": "2019-01-30",
+      "place_name": "La Texanita Restaurant",
+      "place_id": "ChIJSz1si_Q3hIAR6BD5Da9Ztpk",
+      "lat": 38.427847,
+      "lon": -122.738307,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=La+Texanita+Restaurant&query_place_id=ChIJSz1si_Q3hIAR6BD5Da9Ztpk"
+    },
+    {
+      "date": "2019-03-27",
+      "place_name": "Cafe Zazzle",
+      "place_id": "ChIJIWSthKe2hYAR5jlvoQquXv8",
+      "lat": 38.234244,
+      "lon": -122.641709,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Cafe+Zazzle&query_place_id=ChIJIWSthKe2hYAR5jlvoQquXv8"
+    },
+    {
+      "date": "2020-10-28",
+      "place_name": "A La Heart Kitchen",
+      "place_id": "ChIJzyydFQE4hIARKS_2GvWiEp4",
+      "lat": 38.439633,
+      "lon": -122.722225,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=A+La+Heart+Kitchen&query_place_id=ChIJzyydFQE4hIARKS_2GvWiEp4"
+    },
+    {
+      "date": "2020-11-24",
+      "place_name": "A La Heart Kitchen",
+      "place_id": "ChIJzyydFQE4hIARKS_2GvWiEp4",
+      "lat": 38.439633,
+      "lon": -122.722225,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=A+La+Heart+Kitchen&query_place_id=ChIJzyydFQE4hIARKS_2GvWiEp4"
+    },
+    {
+      "date": "2021-05-25",
+      "place_name": "Noble Folk Ice Cream & Pie Bar",
+      "place_id": "ChIJU7yakqRHhIARPi8IiqVEZRA",
+      "lat": 38.440372,
+      "lon": -122.714564,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Noble+Folk+Ice+Cream+%26+Pie+Bar&query_place_id=ChIJU7yakqRHhIARPi8IiqVEZRA"
+    },
+    {
+      "date": "2021-08-25",
+      "place_name": "Miracle Plum",
+      "place_id": "ChIJGZnTiuY5hIARWGBKLwsyrDI",
+      "lat": 38.437488,
+      "lon": -122.718942,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Miracle+Plum&query_place_id=ChIJGZnTiuY5hIARWGBKLwsyrDI"
+    },
+    {
+      "date": "2021-08-31",
+      "place_name": "Osake Japanese Restaurant",
+      "place_id": "ChIJWZYbwnBIhIAROUpotmqMeE8",
+      "lat": 38.441844,
+      "lon": -122.685999,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Osake+Japanese+Restaurant&query_place_id=ChIJWZYbwnBIhIAROUpotmqMeE8"
+    },
+    {
+      "date": "2021-10-26",
+      "place_name": "Grossman’s Noshery & Bar",
+      "place_id": "ChIJ8zFSV6o5hIARtTQ0gSSLNKE",
+      "lat": 38.437885,
+      "lon": -122.720929,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Grossman%E2%80%99s+Noshery+%26+Bar&query_place_id=ChIJ8zFSV6o5hIARtTQ0gSSLNKE"
+    },
+    {
+      "date": "2021-10-26",
+      "place_name": "Noble Folk Ice Cream & Pie Bar",
+      "place_id": "ChIJU7yakqRHhIARPi8IiqVEZRA",
+      "lat": 38.440372,
+      "lon": -122.714564,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Noble+Folk+Ice+Cream+%26+Pie+Bar&query_place_id=ChIJU7yakqRHhIARPi8IiqVEZRA"
+    },
+    {
+      "date": "2021-11-24",
+      "place_name": "Zoftig Eatery, Catering, & Coffee",
+      "place_id": "ChIJwcaLiuJHhIART-0d7OTljt4",
+      "lat": 38.442174,
+      "lon": -122.703513,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Zoftig+Eatery%2C+Catering%2C+%26+Coffee&query_place_id=ChIJwcaLiuJHhIART-0d7OTljt4"
+    },
+    {
+      "date": "2021-12-28",
+      "place_name": "Goguette Bread",
+      "place_id": "ChIJKQr6fuJHhIARIcVOImXtHgQ",
+      "lat": 38.442283,
+      "lon": -122.70349,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Goguette+Bread&query_place_id=ChIJKQr6fuJHhIARIcVOImXtHgQ"
+    },
+    {
+      "date": "2022-01-26",
+      "place_name": "Osake Japanese Restaurant",
+      "place_id": "ChIJWZYbwnBIhIAROUpotmqMeE8",
+      "lat": 38.441844,
+      "lon": -122.685999,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Osake+Japanese+Restaurant&query_place_id=ChIJWZYbwnBIhIAROUpotmqMeE8"
+    },
+    {
+      "date": "2022-02-23",
+      "place_name": "Stockhome",
+      "place_id": "ChIJCQIvbae2hYAR3pjWtgLba6Y",
+      "lat": 38.233359,
+      "lon": -122.642777,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Stockhome&query_place_id=ChIJCQIvbae2hYAR3pjWtgLba6Y"
+    },
+    {
+      "date": "2022-02-23",
+      "place_name": "Thistle Meats",
+      "place_id": "ChIJj1AGYR20hYARMZDYkJXjOSs",
+      "lat": 38.235369,
+      "lon": -122.640717,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Thistle+Meats&query_place_id=ChIJj1AGYR20hYARMZDYkJXjOSs"
+    },
+    {
+      "date": "2022-03-29",
+      "place_name": "Honey Cuisine",
+      "place_id": "ChIJ2RsYT_9KhIARGq8-H8bAbHc",
+      "lat": 38.334978,
+      "lon": -122.677628,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Honey+Cuisine&query_place_id=ChIJ2RsYT_9KhIARGq8-H8bAbHc"
+    },
+    {
+      "date": "2022-03-29",
+      "place_name": "Wolf Den Plaza",
+      "place_id": "ChIJ_TZ6Pf9KhIARpygiaAvbt7Q",
+      "lat": 38.335469,
+      "lon": -122.677224,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Wolf+Den+Plaza&query_place_id=ChIJ_TZ6Pf9KhIARpygiaAvbt7Q"
+    },
+    {
+      "date": "2022-03-30",
+      "place_name": "Penngrove Market",
+      "place_id": "ChIJaSzORdG0hYARtibMjSzIFas",
+      "lat": 38.296636,
+      "lon": -122.666194,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Penngrove+Market&query_place_id=ChIJaSzORdG0hYARtibMjSzIFas"
+    },
+    {
+      "date": "2022-06-29",
+      "place_name": "Ca'Bianca",
+      "place_id": "ChIJv1Nfbv1HhIARRtOYKXcJrWY",
+      "lat": 38.441262,
+      "lon": -122.708699,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ca%27Bianca&query_place_id=ChIJv1Nfbv1HhIARRtOYKXcJrWY"
+    },
+    {
+      "date": "2022-07-26",
+      "place_name": "Wagon Wheel",
+      "place_id": "ChIJRWbZw344hIARMAzcJsamAMY",
+      "lat": 38.470126,
+      "lon": -122.7224,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Wagon+Wheel&query_place_id=ChIJRWbZw344hIARMAzcJsamAMY"
+    },
+    {
+      "date": "2022-07-26",
+      "place_name": "Zoftig Eatery, Catering, & Coffee",
+      "place_id": "ChIJwcaLiuJHhIART-0d7OTljt4",
+      "lat": 38.442174,
+      "lon": -122.703513,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Zoftig+Eatery%2C+Catering%2C+%26+Coffee&query_place_id=ChIJwcaLiuJHhIART-0d7OTljt4"
+    },
+    {
+      "date": "2022-12-27",
+      "place_name": "Amy's Drive Thru",
+      "place_id": "ChIJXbK8hv9JhIARH8IuFe6IN-4",
+      "lat": 38.36294,
+      "lon": -122.715447,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Amy%27s+Drive+Thru&query_place_id=ChIJXbK8hv9JhIARH8IuFe6IN-4"
+    },
+    {
+      "date": "2023-02-22",
+      "place_name": "Palace Market",
+      "place_id": "ChIJmQlJaoDGhYARSy4GJUCJQnc",
+      "lat": 38.068519,
+      "lon": -122.80599,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Palace+Market&query_place_id=ChIJmQlJaoDGhYARSy4GJUCJQnc"
+    },
+    {
+      "date": "2023-04-25",
+      "place_name": "Ernie's Tin Bar",
+      "place_id": "ChIJH6mHRTuwhYARrmSPYam3ei8",
+      "lat": 38.212331,
+      "lon": -122.549324,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ernie%27s+Tin+Bar&query_place_id=ChIJH6mHRTuwhYARrmSPYam3ei8"
+    },
+    {
+      "date": "2023-05-30",
+      "place_name": "Canevari’s Delicatessen & Catering",
+      "place_id": "ChIJQ9rGYolHhIARWrL8lfG_f-Q",
+      "lat": 38.462052,
+      "lon": -122.714674,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Canevari%E2%80%99s+Delicatessen+%26+Catering&query_place_id=ChIJQ9rGYolHhIARWrL8lfG_f-Q"
+    },
+    {
+      "date": "2023-05-31",
+      "place_name": "Acme Burger",
+      "place_id": "ChIJnyo-PCdLhIAR05qetUXeR7w",
+      "lat": 38.328117,
+      "lon": -122.697828,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Acme+Burger&query_place_id=ChIJnyo-PCdLhIAR05qetUXeR7w"
+    },
+    {
+      "date": "2023-07-25",
+      "place_name": "Acme Burger",
+      "place_id": "ChIJnyo-PCdLhIAR05qetUXeR7w",
+      "lat": 38.328117,
+      "lon": -122.697828,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Acme+Burger&query_place_id=ChIJnyo-PCdLhIAR05qetUXeR7w"
+    },
+    {
+      "date": "2023-08-30",
+      "place_name": "Nick's Cove",
+      "place_id": "ChIJE26jV5PShYARApzfXjGJmPE",
+      "lat": 38.199426,
+      "lon": -122.920609,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Nick%27s+Cove&query_place_id=ChIJE26jV5PShYARApzfXjGJmPE"
+    },
+    {
+      "date": "2023-11-28",
+      "place_name": "Sweet T's Restaurant + Bar",
+      "place_id": "ChIJAyVO2XpHhIARzZLbfKzjCGU",
+      "lat": 38.551636,
+      "lon": -122.807059,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Sweet+T%27s+Restaurant+%2B+Bar&query_place_id=ChIJAyVO2XpHhIARzZLbfKzjCGU"
+    },
+    {
+      "date": "2023-12-26",
+      "place_name": "Valley Swim Club",
+      "place_id": "ChIJbSYQ7GithYAR0a1XigqGkcU",
+      "lat": 38.302909,
+      "lon": -122.494269,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Valley+Swim+Club&query_place_id=ChIJbSYQ7GithYAR0a1XigqGkcU"
+    },
+    {
+      "date": "2024-01-31",
+      "place_name": "Superburger",
+      "place_id": "ChIJU9LBquZHhIAR9YAsKwJY5eg",
+      "lat": 38.447574,
+      "lon": -122.701085,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Superburger&query_place_id=ChIJU9LBquZHhIAR9YAsKwJY5eg"
+    },
+    {
+      "date": "2024-02-27",
+      "place_name": "Della Fattoria Downtown Café",
+      "place_id": "ChIJu76c5lK0hYAR37n-cH_yeUA",
+      "lat": 38.234981,
+      "lon": -122.640944,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Della+Fattoria+Downtown+Caf%C3%A9&query_place_id=ChIJu76c5lK0hYAR37n-cH_yeUA"
+    },
+    {
+      "date": "2024-03-27",
+      "place_name": "L'Oro di Napoli",
+      "place_id": "ChIJ0SC4cQBHhIARMv97Z9Akr0Y",
+      "lat": 38.441061,
+      "lon": -122.713168,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=L%27Oro+di+Napoli&query_place_id=ChIJ0SC4cQBHhIARMv97Z9Akr0Y"
+    },
+    {
+      "date": "2024-04-30",
+      "place_name": "Nimble & Finn's",
+      "place_id": "ChIJlbHxEYE5hIARQ17jj_k4oeQ",
+      "lat": 38.43798,
+      "lon": -122.7201,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Nimble+%26+Finn%27s&query_place_id=ChIJlbHxEYE5hIARQ17jj_k4oeQ"
+    },
+    {
+      "date": "2024-04-30",
+      "place_name": "Thuận-Phát Vietnamese Sandwiches",
+      "place_id": "ChIJ0xB-fCtIhIAR00Pbfa_jCbI",
+      "lat": 38.403268,
+      "lon": -122.713098,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Thu%E1%BA%ADn-Ph%C3%A1t+Vietnamese+Sandwiches&query_place_id=ChIJ0xB-fCtIhIAR00Pbfa_jCbI"
+    },
+    {
+      "date": "2024-05-28",
+      "place_name": "Betty's Fish and Chips",
+      "place_id": "ChIJL2d8Z9FHhIARi9RPTA1K1hU",
+      "lat": 38.455526,
+      "lon": -122.678987,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Betty%27s+Fish+and+Chips&query_place_id=ChIJL2d8Z9FHhIARi9RPTA1K1hU"
+    },
+    {
+      "date": "2024-06-26",
+      "place_name": "Paradise Sushi & Grill",
+      "place_id": "ChIJCywYA_Y1hIAR0lZI5b4xs_I",
+      "lat": 38.349265,
+      "lon": -122.719439,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Paradise+Sushi+%26+Grill&query_place_id=ChIJCywYA_Y1hIAR0lZI5b4xs_I"
+    },
+    {
+      "date": "2024-07-30",
+      "place_name": "Royal China Santa Rosa",
+      "place_id": "ChIJDQUP7fc4hIARB13belCye8g",
+      "lat": 38.466015,
+      "lon": -122.750272,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Royal+China+Santa+Rosa&query_place_id=ChIJDQUP7fc4hIARB13belCye8g"
+    },
+    {
+      "date": "2024-08-28",
+      "place_name": "Viva Mēxicana",
+      "place_id": "ChIJ_a3p8rAwhIAR19Tlx3xBk2Y",
+      "lat": 38.393823,
+      "lon": -122.818251,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Viva+M%C4%93xicana&query_place_id=ChIJ_a3p8rAwhIAR19Tlx3xBk2Y"
+    },
+    {
+      "date": "2024-09-24",
+      "place_name": "SEA Thai Bistro",
+      "place_id": "ChIJrdZf-HZIhIARXCSjWdYPEWQ",
+      "lat": 38.445947,
+      "lon": -122.687104,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=SEA+Thai+Bistro&query_place_id=ChIJrdZf-HZIhIARXCSjWdYPEWQ"
+    },
+    {
+      "date": "2024-12-31",
+      "place_name": "Ferry Building",
+      "place_id": "ChIJWTGPjmaAhYARxz6l1hOj92w",
+      "lat": 37.795492,
+      "lon": -122.393592,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ferry+Building&query_place_id=ChIJWTGPjmaAhYARxz6l1hOj92w"
+    },
+    {
+      "date": "2024-12-31",
+      "place_name": "Tadich Grill",
+      "place_id": "ChIJqVjXkGGAhYAR5X80yCKz9Wo",
+      "lat": 37.793435,
+      "lon": -122.399449,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Tadich+Grill&query_place_id=ChIJqVjXkGGAhYAR5X80yCKz9Wo"
+    },
+    {
+      "date": "2025-03-25",
+      "place_name": "Dierk's Parkside Cafe",
+      "place_id": "ChIJOyVrAwRIhIAR-O83DZ0Xilk",
+      "lat": 38.434466,
+      "lon": -122.711652,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Dierk%27s+Parkside+Cafe&query_place_id=ChIJOyVrAwRIhIAR-O83DZ0Xilk"
+    },
+    {
+      "date": "2025-04-29",
+      "place_name": "Grill Santa Rosa",
+      "place_id": "ChIJNbAIDQxHhIARYfOXgwCg1DI",
+      "lat": 38.441893,
+      "lon": -122.71708,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Grill+Santa+Rosa&query_place_id=ChIJNbAIDQxHhIARYfOXgwCg1DI"
+    },
+    {
+      "date": "2025-08-26",
+      "place_name": "Mitote Food Park",
+      "place_id": "ChIJQ4QQnos3hIAR-SxqDSdQ_ks",
+      "lat": 38.43051,
+      "lon": -122.726872,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Mitote+Food+Park&query_place_id=ChIJQ4QQnos3hIAR-SxqDSdQ_ks"
+    },
+    {
+      "date": "2025-09-24",
+      "place_name": "Wolf Den Plaza",
+      "place_id": "ChIJ_TZ6Pf9KhIARpygiaAvbt7Q",
+      "lat": 38.335469,
+      "lon": -122.677224,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Wolf+Den+Plaza&query_place_id=ChIJ_TZ6Pf9KhIARpygiaAvbt7Q"
+    },
+    {
+      "date": "2025-11-25",
+      "place_name": "Waterhawk Lake Club",
+      "place_id": "ChIJbaLSinhJhIARc7gFvB49ItE",
+      "lat": 38.364947,
+      "lon": -122.709927,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Waterhawk+Lake+Club&query_place_id=ChIJbaLSinhJhIARc7gFvB49ItE"
+    },
+    {
+      "date": "2025-12-30",
+      "place_name": "Sal's Pizzeria Cotati",
+      "place_id": "ChIJYZd82YhKhIAR9VeN3FD-u-c",
+      "lat": 38.324743,
+      "lon": -122.704399,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Sal%27s+Pizzeria+Cotati&query_place_id=ChIJYZd82YhKhIAR9VeN3FD-u-c"
+    },
+    {
+      "date": "2026-01-28",
+      "place_name": "Tia Maria Panaderia y Pasteleria",
+      "place_id": "ChIJFbkIQEw3hIARj5cTxRI86Og",
+      "lat": 38.43179,
+      "lon": -122.71966,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Tia+Maria+Panaderia+y+Pasteleria&query_place_id=ChIJFbkIQEw3hIARj5cTxRI86Og"
+    },
+    {
+      "date": "2026-02-24",
+      "place_name": "Washoe House",
+      "place_id": "ChIJDzG4-HM1hIARbhsJUnhql80",
+      "lat": 38.314282,
+      "lon": -122.735622,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Washoe+House&query_place_id=ChIJDzG4-HM1hIARbhsJUnhql80"
+    }
+  ]
+}

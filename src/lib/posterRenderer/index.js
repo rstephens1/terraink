@@ -2,6 +2,7 @@ import { resolveCanvasSize } from "./canvas";
 import {
   applyFades,
   drawBuildingLayer,
+  drawPointLayer,
   drawPolygonLayer,
   drawRoadLayer,
 } from "./layers";
@@ -20,6 +21,7 @@ export function renderPoster(canvas, options) {
     displayCountry,
     fontFamily,
     showPosterText = true,
+    visitPoints = [],
   } = options;
 
   const size = resolveCanvasSize(widthInches, heightInches);
@@ -52,6 +54,7 @@ export function renderPoster(canvas, options) {
     Math.min(size.width, size.height) / 3600,
   );
   drawRoadLayer(ctx, mapData.roads, projector, theme, roadWidthScale, bounds);
+  drawPointLayer(ctx, visitPoints, projector, theme);
 
   applyFades(ctx, size.width, size.height, theme.gradient_color);
   drawPosterText(
@@ -73,6 +76,7 @@ export { resolveCanvasSize } from "./canvas";
 export {
   applyFades,
   drawBuildingLayer,
+  drawPointLayer,
   drawPolygonLayer,
   drawRoadLayer,
 } from "./layers";
