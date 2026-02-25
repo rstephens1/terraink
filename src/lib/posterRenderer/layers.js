@@ -1,4 +1,5 @@
 import { blendHex, withAlpha } from "./colors";
+import { getPointRadius } from "./pointScale";
 import { pointsIntersectBounds, polygonArea } from "./projection";
 import { normalizeRoadType, roadStyle } from "./road";
 
@@ -150,8 +151,7 @@ export function drawPointLayer(ctx, points, projector, theme) {
     }
 
     const projected = projector({ lat, lon });
-    const visits = Math.max(1, Number(point?.visits) || 1);
-    const radius = Math.max(3.2, Math.min(8.5, 3 + Math.log2(visits + 1) * 1.8));
+    const radius = getPointRadius(point?.visits);
     const haloRadius = radius + 2.6;
 
     ctx.beginPath();

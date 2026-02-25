@@ -36,6 +36,11 @@ import {
   loadFoodRows,
 } from "./lib/foodData";
 import {
+  hasRenderableFeatures,
+  mergeMapDataCollections,
+  splitBounds,
+} from "./lib/mapData";
+import {
   createPdfBlobFromCanvas,
   createPosterFilename,
   triggerDownloadBlob,
@@ -55,6 +60,59 @@ const EMPTY_MAP_DATA = {
   parkPolygons: [],
   buildingPolygons: [],
 };
+
+async function fetchBasemapWithFallback(posterBounds, fetchBounds) {
+  const attemptErrors = [];
+
+  try {
+    const wideData = await fetchMapData(fetchBounds, {
+      buildingBounds: posterBounds,
+    });
+    if (hasRenderableFeatures(wideData)) {
+      return wideData;
+    }
+    attemptErrors.push("wide fetch returned no features");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "wide fetch failed";
+    attemptErrors.push(message);
+  }
+
+  try {
+    const focusedData = await fetchMapData(posterBounds, {
+      buildingBounds: posterBounds,
+    });
+    if (hasRenderableFeatures(focusedData)) {
+      return focusedData;
+    }
+    attemptErrors.push("focused fetch returned no features");
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "focused fetch failed";
+    attemptErrors.push(message);
+  }
+
+  const tiles = splitBounds(posterBounds, 2, 2);
+  const tileLayers = [];
+  for (const tile of tiles) {
+    try {
+      const tileData = await fetchMapData(tile, {
+        buildingBounds: tile,
+      });
+      if (hasRenderableFeatures(tileData)) {
+        tileLayers.push(tileData);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "tile fetch failed";
+      attemptErrors.push(message);
+    }
+  }
+
+  const merged = mergeMapDataCollections(tileLayers);
+  if (hasRenderableFeatures(merged)) {
+    return merged;
+  }
+
+  throw new Error(`Basemap unavailable (${attemptErrors.join("; ")})`);
+}
 
 export default function App() {
   const [form, setForm] = useState(DEFAULT_FORM);
@@ -376,10 +434,7 @@ export default function App() {
           30,
           72,
           "Loading OpenStreetMap features...",
-          () =>
-            fetchMapData(fetchBounds, {
-              buildingBounds: posterBounds,
-            }),
+          () => fetchBasemapWithFallback(posterBounds, fetchBounds),
         );
       } catch (fetchError) {
         const message = fetchError instanceof Error ? fetchError.message : "Failed to load map";
