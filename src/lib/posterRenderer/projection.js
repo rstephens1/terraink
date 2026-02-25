@@ -4,15 +4,40 @@ function mercatorY(lat) {
   return Math.log(Math.tan(Math.PI / 4 + rad / 2));
 }
 
-export function createProjector(bounds, width, height) {
+function resolveViewport(width, height, viewport) {
+  if (!viewport || typeof viewport !== "object") {
+    return { x: 0, y: 0, width, height };
+  }
+
+  const viewportX = Number.isFinite(Number(viewport.x)) ? Number(viewport.x) : 0;
+  const viewportY = Number.isFinite(Number(viewport.y)) ? Number(viewport.y) : 0;
+  const viewportWidth = Number.isFinite(Number(viewport.width))
+    ? Number(viewport.width)
+    : width;
+  const viewportHeight = Number.isFinite(Number(viewport.height))
+    ? Number(viewport.height)
+    : height;
+
+  return {
+    x: viewportX,
+    y: viewportY,
+    width: viewportWidth,
+    height: viewportHeight,
+  };
+}
+
+export function createProjector(bounds, width, height, viewport = null) {
+  const outputViewport = resolveViewport(width, height, viewport);
   const eastWestSpan = bounds.east - bounds.west || 1e-9;
   const northMerc = mercatorY(bounds.north);
   const southMerc = mercatorY(bounds.south);
   const mercSpan = northMerc - southMerc || 1e-9;
 
   return (point) => {
-    const x = ((point.lon - bounds.west) / eastWestSpan) * width;
-    const y = ((northMerc - mercatorY(point.lat)) / mercSpan) * height;
+    const normalizedX = (point.lon - bounds.west) / eastWestSpan;
+    const normalizedY = (northMerc - mercatorY(point.lat)) / mercSpan;
+    const x = outputViewport.x + normalizedX * outputViewport.width;
+    const y = outputViewport.y + normalizedY * outputViewport.height;
     return { x, y };
   };
 }

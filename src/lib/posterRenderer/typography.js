@@ -1,5 +1,3 @@
-import { formatCoordinates } from "../geo";
-
 export function isLatinScript(text) {
   if (!text) {
     return true;
@@ -35,6 +33,7 @@ export function drawPosterText(
   fontFamily,
   showPosterText,
 ) {
+  void center;
   const textColor = theme.text || "#111111";
   const titleFontFamily = fontFamily
     ? `"${fontFamily}", "Space Grotesk", sans-serif`
@@ -58,11 +57,9 @@ export function drawPosterText(
     }
 
     const countryFontSize = 92 * dimScale;
-    const coordinateFontSize = 58 * dimScale;
     const cityY = height * 0.845;
     const lineY = height * 0.875;
     const countryY = height * 0.9;
-    const coordinatesY = height * 0.93;
 
     ctx.fillStyle = textColor;
     ctx.textAlign = "center";
@@ -79,15 +76,6 @@ export function drawPosterText(
 
     ctx.font = `300 ${countryFontSize}px ${titleFontFamily}`;
     ctx.fillText(country.toUpperCase(), width * 0.5, countryY);
-
-    ctx.globalAlpha = 0.75;
-    ctx.font = `400 ${coordinateFontSize}px ${bodyFontFamily}`;
-    ctx.fillText(
-      formatCoordinates(center.lat, center.lon),
-      width * 0.5,
-      coordinatesY,
-    );
-    ctx.globalAlpha = 1;
   }
 
   ctx.fillStyle = textColor;

@@ -36,7 +36,21 @@ export function renderPoster(canvas, options) {
   ctx.fillStyle = theme.bg;
   ctx.fillRect(0, 0, size.width, size.height);
 
-  const projector = createProjector(bounds, size.width, size.height);
+  const mapViewport = showPosterText
+    ? {
+        x: 0,
+        y: 0,
+        width: size.width,
+        height: size.height * 0.79,
+      }
+    : {
+        x: 0,
+        y: 0,
+        width: size.width,
+        height: size.height,
+      };
+
+  const projector = createProjector(bounds, size.width, size.height, mapViewport);
 
   drawPolygonLayer(ctx, mapData.waterPolygons, projector, theme.water, bounds);
   drawPolygonLayer(ctx, mapData.parkPolygons, projector, theme.parks, bounds);
